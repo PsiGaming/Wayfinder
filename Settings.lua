@@ -31,6 +31,12 @@ local function YardText(value)
 	return string.format("%dy", math.floor(value + 0.5))
 end
 
+-- options.charExpiry 1-4 (Privacy.lua).
+local EXPIRY_TEXT = { "7 days", "15 days", "30 days", "Never" }
+local function ExpiryText(value)
+	return EXPIRY_TEXT[math.floor(value + 0.5)] or ""
+end
+
 -- Row helpers for the tab data below.
 local function check(key, label, help) return { kind = "check", key = key, label = label, help = help } end
 local function size(key, max) return { kind = "slider", key = key, label = "Icon size", min = 10, max = max, steps = max - 10, round = true } end
@@ -96,6 +102,13 @@ local TABS = {
 					size("mapFavIconSize", 48),
 				},
 			},
+			{ title = "Privacy (type /wf private to make the character you're on private)", full = {
+				check("newCharsPrivate", "New characters start private",
+					"A character you log into for the first time starts private: your connections can't see it until "
+					.. "you share it (/wf private off on it). Characters you already have are unchanged."),
+				{ kind = "slider", key = "charExpiry", label = "Forget characters not seen for", min = 1, max = 4, steps = 3,
+					round = true, format = ExpiryText },
+			} },
 		},
 	},
 	{
